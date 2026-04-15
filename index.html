@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning — A1 to C1 (IELTS Method)</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html">📚 My English Journey</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <ul>
+      <li><a href="index.html" title="Go to home">Home</a></li>
+      <li class="dropdown">
+        <a href="pages/lessons.html" title="Choose a level">Levels ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="pages/lessons.html?level=A1">A1 — Beginner</a></li>
+          <li><a href="pages/lessons.html?level=A2">A2 — Elementary</a></li>
+          <li><a href="pages/lessons.html?level=B1">B1 — Intermediate</a></li>
+          <li><a href="pages/lessons.html?level=B2">B2 — Upper Intermediate</a></li>
+          <li><a href="pages/lessons.html?level=C1">C1 — Advanced</a></li>
+        </ul>
+      </li>
+      <li><a href="pages/lessons.html" title="See all lessons">Lessons</a></li>
+      <li class="dropdown">
+        <a href="pages/practice.html" title="Practice activities">Practice ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="pages/listening.html">Listening</a></li>
+          <li><a href="pages/reading.html">Reading</a></li>
+          <li><a href="pages/writing.html">Writing</a></li>
+          <li><a href="pages/speaking.html">Speaking</a></li>
+        </ul>
+      </li>
+      <li><a href="pages/homework.html" title="Your homework">Homework</a></li>
+      <li><a href="pages/progress.html" title="See your progress">Progress</a></li>
+      <li><a href="pages/teacher.html" title="Teacher area">Teacher</a></li>
+      <li><a href="pages/help.html" title="How to use this site">Help</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Welcome to Your English Journey</h1>
+    <p class="lead">Learn English step by step — from A1 to C1 — using the IELTS method.</p>
+    <p>Take your time. Practice every day. You can do it. 💪</p>
+    <div class="cta-row">
+      <a href="pages/lessons.html" class="btn btn-primary">Start Learning</a>
+      <a href="pages/progress.html" class="btn btn-secondary">See My Progress</a>
+    </div>
+  </section>
+
+  <section class="cards">
+    <h2>Your Levels</h2>
+    <div class="card-grid">
+      <a class="card level-card" href="pages/lessons.html?level=A1">
+        <div class="card-badge">A1</div>
+        <h3>Beginner</h3>
+        <p>Start with simple words, greetings, and easy sentences.</p>
+      </a>
+      <a class="card level-card" href="pages/lessons.html?level=A2">
+        <div class="card-badge">A2</div>
+        <h3>Elementary</h3>
+        <p>Talk about daily life, family, food, and routines.</p>
+      </a>
+      <a class="card level-card" href="pages/lessons.html?level=B1">
+        <div class="card-badge">B1</div>
+        <h3>Intermediate</h3>
+        <p>Share opinions, tell stories, and write short texts.</p>
+      </a>
+      <a class="card level-card" href="pages/lessons.html?level=B2">
+        <div class="card-badge">B2</div>
+        <h3>Upper Intermediate</h3>
+        <p>Discuss topics clearly and understand longer texts.</p>
+      </a>
+      <a class="card level-card" href="pages/lessons.html?level=C1">
+        <div class="card-badge">C1</div>
+        <h3>Advanced</h3>
+        <p>Speak and write fluently with confidence.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="cards">
+    <h2>Practice Skills (IELTS Method)</h2>
+    <div class="card-grid">
+      <a class="card" href="pages/listening.html"><h3>🎧 Listening</h3><p>Train your ears with simple audio scripts.</p></a>
+      <a class="card" href="pages/reading.html"><h3>📖 Reading</h3><p>Read short paragraphs and answer questions.</p></a>
+      <a class="card" href="pages/writing.html"><h3>✍️ Writing</h3><p>Write sentences and fix mistakes.</p></a>
+      <a class="card" href="pages/speaking.html"><h3>🗣️ Speaking</h3><p>Speak out loud and practice with the teacher.</p></a>
+    </div>
+  </section>
+
+  <section class="progress-summary" id="homeProgress">
+    <h2>Your Progress So Far</h2>
+    <div class="progress-bar"><div class="progress-fill" id="homeProgressFill"></div></div>
+    <p id="homeProgressText">Loading...</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Made with ❤️ for your learning journey. Practice a little every day.</p>
+</footer>
+
+<script src="js/navigation.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/app.js"></script>
+<script>
+  (function(){
+    const stats = Progress.getOverallStats();
+    document.getElementById('homeProgressFill').style.width = stats.percent + '%';
+    document.getElementById('homeProgressText').textContent =
+      stats.approved + ' of ' + stats.total + ' lessons approved (' + stats.percent + '%)';
+  })();
+</script>
+</body>
+</html>

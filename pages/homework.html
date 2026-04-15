@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework — My English Journey</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container">
+<div id="hw-container"></div>
+</main>
+<footer class="site-footer"><p>Made with ❤️ for your learning journey.</p></footer>
+<script src="../js/shared-header.js"></script>
+<script src="../content/lessons.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/homework.js"></script>
+<script src="../js/teacher.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+  const lessonId = App.getQueryParam('lesson');
+  const container = document.getElementById('hw-container');
+  if (lessonId) {
+    const lesson = App.findLesson(lessonId);
+    if (lesson) {
+      Homework.renderHomework(container, lesson);
+    } else {
+      container.innerHTML = '<h1 class="page-title">Lesson not found</h1><a href="lessons.html" class="btn btn-primary">Back</a>';
+    }
+  } else {
+    // Show all submitted homework summary
+    const subs = Progress.getAllSubmissions();
+    let html = '<h1 class="page-title">📝 My Homework</h1>';
+    if (subs.length === 0) {
+      html += '<div class="lesson-section"><p>You have not submitted any homework yet. Go to <a href="lessons.html">Lessons</a> to start!</p></div>';
+    } else {
+      html += '<div class="lesson-section"><p>All your homework submissions are listed below.</p></div>';
+      subs.forEach(s => {
+        const lesson = App.findLesson(s.lessonId);
+        if (!lesson) return;
+        const statusClass = s.status === 'approved' ? 'approved' : s.status === 'needs_practice' ? 'needs-practice' : '';
+        const statusBadge = s.status === 'approved' ? '<span class="status status-approved">Approved</span>'
+          : s.status === 'needs_practice' ? '<span class="status status-needs-practice">Needs Practice</span>'
+          : '<span class="status status-pending">Pending Approval</span>';
+        html += `
+          <div class="submission ${statusClass}">
+            <div class="submission-header">
+              <div><h3>${App.escapeHtml(lesson.title)}</h3><p style="color:var(--text-light);font-size:0.9rem">Level ${lesson.level}</p></div>
+              ${statusBadge}
+            </div>
+            ${s.feedback ? '<div class="example-box"><strong>Teacher said:</strong> ' + App.escapeHtml(s.feedback) + '</div>' : ''}
+            <a href="homework.html?lesson=${s.lessonId}" class="btn btn-primary btn-sm">View / Edit</a>
+          </div>`;
+      });
+    }
+    container.innerHTML = html;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress — My English Journey</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container">
+<div id="progress-container"></div>
+</main>
+<footer class="site-footer"><p>Made with ❤️ for your learning journey.</p></footer>
+<script src="../js/shared-header.js"></script>
+<script src="../content/lessons.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/homework.js"></script>
+<script src="../js/teacher.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+(function(){
+  const stats = Progress.getOverallStats();
+  let html = `
+    <h1 class="page-title">📊 My Progress</h1>
+    <div class="lesson-section">
+      <h2>Overall</h2>
+      <div class="progress-bar"><div class="progress-fill" style="width:${stats.percent}%"></div></div>
+      <p style="margin-top:0.75rem;font-size:1.1rem"><strong>${stats.approved}</strong> of <strong>${stats.total}</strong> lessons approved (${stats.percent}%)</p>
+      <div class="card-grid" style="margin-top:1rem">
+        <div class="card"><h3>${stats.approved}</h3><p>Approved</p></div>
+        <div class="card"><h3>${stats.pending}</h3><p>Pending</p></div>
+        <div class="card"><h3>${stats.needsPractice}</h3><p>Needs Practice</p></div>
+      </div>
+    </div>
+  `;
+  ['A1','A2','B1','B2','C1'].forEach(level => {
+    const ls = Progress.getLevelStats(level);
+    html += `
+      <div class="lesson-section">
+        <h2>Level ${level}</h2>
+        <div class="progress-bar"><div class="progress-fill" style="width:${ls.percent}%"></div></div>
+        <p style="margin-top:0.5rem">${ls.approved} of ${ls.total} approved (${ls.percent}%)</p>
+      </div>`;
+  });
+  html += `
+    <div class="lesson-section" style="text-align:center">
+      <h2>⚠️ Reset Progress</h2>
+      <p>This will erase all your saved progress. Use with care.</p>
+      <button class="btn btn-danger" onclick="Progress.reset()">Reset All Progress</button>
+    </div>
+  `;
+  document.getElementById('progress-container').innerHTML = html;
+})();
+</script>
+
+</body>
+</html>

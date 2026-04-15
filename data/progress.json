@@ -1,0 +1,25 @@
+{
+  "_comment": "This file is for reference only. Real progress is saved in the browser's Local Storage under the key 'ielts_learner_progress_v1'. Structure shown below.",
+  "currentLevel": "A1",
+  "lessons": {
+    "A1-1": {
+      "viewed": true,
+      "homeworkSubmitted": true,
+      "status": "approved",
+      "submittedAt": 1700000000000,
+      "reviewedAt": 1700001000000,
+      "feedback": "Great work! Keep going.",
+      "answers": {
+        "speaking": "I practiced 3 times.",
+        "writing": "Hello, I am Maria. I am from Greece. I am 60 years old.",
+        "reading": "I read it 3 times.",
+        "listening": "I watched a hello video on YouTube."
+      }
+    }
+  },
+  "quizScores": {
+    "A1-1": { "score": 3, "total": 3, "completedAt": 1700000500000 }
+  },
+  "achievements": [],
+  "lastVisit": 1700001000000
+}

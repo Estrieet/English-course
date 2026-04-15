@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Practice — My English Journey</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container">
+
+<h1 class="page-title">🗣️ Speaking Practice</h1>
+<p style="margin-bottom:1.5rem">Speak out loud. Record yourself if you can. Practice every day.</p>
+<div id="skill-container"></div>
+
+</main>
+<footer class="site-footer"><p>Made with ❤️ for your learning journey.</p></footer>
+<script src="../js/shared-header.js"></script>
+<script src="../content/lessons.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/homework.js"></script>
+<script src="../js/teacher.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+(function(){
+  const skill = 'speaking';
+  let html = '';
+  ['A1','A2','B1','B2','C1'].forEach(level => {
+    LESSONS[level].forEach(lesson => {
+      const item = lesson[skill];
+      if (!item) return;
+      html += `<div class="lesson-section">
+        <h2>${App.escapeHtml(lesson.title)} <span style="font-size:0.9rem;color:var(--text-light)">(${level})</span></h2>`;
+      if (skill === 'reading') {
+        html += '<div class="example-box"><p>' + App.escapeHtml(item.text) + '</p></div>';
+        html += '<p><strong>Try to answer (in your head or out loud):</strong></p><ul>';
+        item.questions.forEach(q => { html += '<li>' + App.escapeHtml(q.q) + '</li>'; });
+        html += '</ul>';
+      } else if (skill === 'listening') {
+        html += '<div class="example-box"><p>' + App.escapeHtml(item.script) + '</p></div>';
+        html += '<p><strong>What to do:</strong> ' + App.escapeHtml(item.instruction) + '</p>';
+      } else if (skill === 'writing') {
+        html += '<p><strong>Task:</strong> ' + App.escapeHtml(item.prompt) + '</p>';
+        html += '<div class="example-box"><strong>Example:</strong> ' + App.escapeHtml(item.example) + '</div>';
+        html += '<textarea rows="4" placeholder="Write here..."></textarea>';
+      } else if (skill === 'speaking') {
+        html += '<p><strong>Task:</strong> ' + App.escapeHtml(item.prompt) + '</p>';
+        html += '<div class="tip-box">💡 Speak out loud, even alone. Hearing yourself helps!</div>';
+      }
+      html += '<a href="lesson-view.html?id=' + lesson.id + '" class="btn btn-ghost btn-sm" style="margin-top:0.75rem">Open Full Lesson</a>';
+      html += '</div>';
+    });
+  });
+  document.getElementById('skill-container').innerHTML = html;
+})();
+</script>
+
+</body>
+</html>
